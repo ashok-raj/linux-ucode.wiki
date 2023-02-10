@@ -11,6 +11,8 @@ For a guide on performing microcode loading and internal details, please refer t
 3. microcode loading for early/late/_bsp/_ap should all merge into one function. They all do the same, with small differences. 
 4. min_rev ID to enable late-loading (posted v2, but stalled)
 5. Place siblings in NMI while primary completes loading. (Done, not yet posted)
+6. Verify before exit rendezvous microcode_reload_late(): wait_for_siblings: that all revisions match the BSP
+7. If you ever do a request_microcode_fw(), its already saved in the microcode cache. If the loading fails for some reason, it still stays in the cache and never replaceable. Need to fix that!
 
 
 Rejected ideas:
